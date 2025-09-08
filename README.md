@@ -1,3 +1,5 @@
+![Smart Medibox System Architecture](./ESP32_cct_diagram.png)
+
 # Smart Medibox - EN5006 Programming Assignment 1 💊
 
 A sophisticated IoT-based smart medicine box designed for medication adherence through automated alarms, environmental monitoring, and an intuitive user interface. Built on ESP32 platform for EN5006 Electronic Product Development course.
