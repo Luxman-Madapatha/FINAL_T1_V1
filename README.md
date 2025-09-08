@@ -1,4 +1,5 @@
 ![Smart Medibox System Architecture](./ESP32_cct_diagram.png)
+[ESP32 pinouts](https://www.upesy.com/blogs/tutorials/esp32-pinout-reference-gpio-pins-ultimate-guide)
 
 # Smart Medibox - EN5006 Programming Assignment 1 💊
 
