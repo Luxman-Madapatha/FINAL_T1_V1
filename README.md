@@ -9,10 +9,6 @@
 - [Wokwi Simulator](https://wokwi.com) - Online Arduino simulator
 - [PlatformIO Documentation](https://docs.platformio.org/) - Development platform
 - [ESP32 Datasheet](https://www.espressif.com/en/products/socs/esp32) - Official documentation
-- [Project Repository](https://github
-
-
-
 
 A sophisticated IoT-based smart medicine box designed for medication adherence through automated alarms, environmental monitoring, and an intuitive user interface. Built on ESP32 platform for EN5006 Electronic Product Development course.
 
