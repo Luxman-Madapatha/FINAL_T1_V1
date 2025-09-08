@@ -1,7 +1,18 @@
 ![Smart Medibox System Architecture](./ESP32_cct_diagram.png)
-[ESP32 pinouts](https://www.upesy.com/blogs/tutorials/esp32-pinout-reference-gpio-pins-ultimate-guide)
 
 # Smart Medibox - EN5006 Programming Assignment 1 💊
+
+
+
+## 🔗 Useful Links
+- [ESP32 pinouts](https://www.upesy.com/blogs/tutorials/esp32-pinout-reference-gpio-pins-ultimate-guide) - ESP32 pinouts
+- [Wokwi Simulator](https://wokwi.com) - Online Arduino simulator
+- [PlatformIO Documentation](https://docs.platformio.org/) - Development platform
+- [ESP32 Datasheet](https://www.espressif.com/en/products/socs/esp32) - Official documentation
+- [Project Repository](https://github
+
+
+
 
 A sophisticated IoT-based smart medicine box designed for medication adherence through automated alarms, environmental monitoring, and an intuitive user interface. Built on ESP32 platform for EN5006 Electronic Product Development course.
 
