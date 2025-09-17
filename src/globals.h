@@ -16,6 +16,13 @@ extern unsigned int lastTestCheck;
 extern unsigned int lastMedicineCheck;
 extern unsigned long lastMenuCheck;
 
+extern const unsigned long MENU_CHECK_INTERVAL;
+extern const unsigned long TEST_CHECK_INTERVAL;
+extern const unsigned long BUTTON_CHECK_INTERVAL;
+extern const unsigned long SENSOR_CHECK_INTERVAL;
+extern const unsigned long TIME_UPDATE_INTERVAL;
+extern const unsigned long MEDICINE_CHECK_INTERVAL;
+
 extern unsigned short ALARM_HOURS[];
 extern unsigned short ALARM_MINUTES[];
 extern float TZ_offset;

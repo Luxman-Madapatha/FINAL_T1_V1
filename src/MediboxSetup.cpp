@@ -58,7 +58,6 @@ void medibox_setup()
   delay(TIME_MID); // Wait before proceeding
 
   // Configure time via NTP using defined time zone and server
-  // configTime(UTC_OFFSET, UTC_OFFSET_DST, NTP_SERVER);
   configTime(TZ_offset, UTC_OFFSET_DST, NTP_SERVER);
   update_time();
 
@@ -72,6 +71,14 @@ void medibox_setup()
       delay(1000);
     }
   }
+  // Initialize timers to current time at setup to avoid immediate triggers
+  unsigned long currentTime = millis();
+  lastMenuCheck = currentTime;
+  lastTestCheck = currentTime;
+  lastButtonCheck = currentTime;
+  lastSensorCheck = currentTime;
+  lastTimeUpdate = currentTime;
+  lastMedicineCheck = currentTime;
 
   // Clear previous display content and show welcome message
   display.clearDisplay();

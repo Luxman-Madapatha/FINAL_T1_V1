@@ -95,7 +95,8 @@ void set_alarm_tz_menu(void)
                 update_time();
                 display.clearDisplay();
                 print_line("Done", 1, 0, 0);
-                delay(TIME_MID);
+                print_line(String(TZ_offset), 1, 20, 0);
+                delay(TIME_V_HIGH);
                 return;
             }
             else if (digitalRead(CANCEL) == LOW)
@@ -138,7 +139,7 @@ void disable_alarm_menu(void)
             print_line(disable_options[i], 1, 0, 0);
             delay(TIME_HIGH);
 
-            if (i == 0 & digitalRead(CANCEL) == LOW)
+            if (i == 0 & digitalRead(OK) == LOW)
 
             {
                 ALARM_1_OFF = true;
@@ -146,7 +147,7 @@ void disable_alarm_menu(void)
                 print_line("Done", 1, 0, 0);
                 delay(TIME_MID);
             }
-            else if (i == 1 & digitalRead(CANCEL) == LOW)
+            else if (i == 1 & digitalRead(OK) == LOW)
 
             {
                 ALARM_2_OFF = true;
@@ -154,7 +155,7 @@ void disable_alarm_menu(void)
                 print_line("Done", 1, 0, 0);
                 delay(TIME_MID);
             }
-            else if (i == 2 & digitalRead(CANCEL) == LOW)
+            else if (i == 2 & digitalRead(OK) == LOW)
 
             {
                 ALARM_1_OFF = true;
@@ -164,7 +165,7 @@ void disable_alarm_menu(void)
                 delay(TIME_MID);
             }
 
-            else if (i == 3 & digitalRead(CANCEL) == LOW)
+            else if (i == 3 & digitalRead(OK) == LOW)
 
             {
                 button_pressed = true;
@@ -251,7 +252,7 @@ void main_menu()
     display.setTextColor(SSD1306_WHITE);
 
     String menu[] = {
-        "Main Menu Start\n\n---------------",
+        "Main Menu Help\n\n---------------",
         "Press 'UP' btn:\n\nSet TZ Offset [Hrs]",
         "Press 'DOWN' btn:\n\nSet Alarm Time",
         "Press 'BLUE' btn:\n\nDisable Alarm",

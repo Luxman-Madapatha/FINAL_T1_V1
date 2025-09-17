@@ -15,49 +15,48 @@ void loop()
   update_time();
   print_time_now();
 
-
-  if (currentTime - lastMenuCheck >= 20000)
+  // Check if 20 seconds have passed for menu
+  if (currentTime - lastMenuCheck >= MENU_CHECK_INTERVAL)
   {
     main_menu();
     lastMenuCheck = currentTime;
   }
 
-  if (currentTime - lastTestCheck >= 300000)
+  // Check if 5 minutes have passed for test (commented out)
+  if (currentTime - lastTestCheck >= TEST_CHECK_INTERVAL)
   {
     // test_code();
     lastTestCheck = currentTime;
   }
 
-  // Button handling with debouncing (check every 50ms)
-  if (currentTime - lastButtonCheck >= 50)
+  // Check buttons every 50ms for debouncing
+  if (currentTime - lastButtonCheck >= BUTTON_CHECK_INTERVAL)
   {
     handle_buttons();
     lastButtonCheck = currentTime;
   }
 
-  // Sensor checks every 60 seconds to avoid excessive readings
-  if (currentTime - lastSensorCheck >= 10000)
+  // Check sensors every 10 seconds
+  if (currentTime - lastSensorCheck >= SENSOR_CHECK_INTERVAL)
   {
-    humidity_checker();
-    delay(TIME_MID);
-    temperature_checker();
+    humidity_checker();    // Ensure these functions are non-blocking!
+    temperature_checker(); // Ensure these functions are non-blocking!
     lastSensorCheck = currentTime;
   }
 
-  // Update time every 5 minutes for accuracy
-  if (currentTime - lastTimeUpdate >= 300000)
+  // Update time from an external source every 5 minutes
+  if (currentTime - lastTimeUpdate >= TIME_UPDATE_INTERVAL)
   {
-    update_time();
+    update_time(); // This might be a network call. Ensure it's non-blocking or handle it in a state machine.
     lastTimeUpdate = currentTime;
   }
 
-  // Check for medicine alarm trigger
-  if (currentTime - lastMedicineCheck >= 10000)
+  // Check medicine schedule every 10 seconds
+  if (currentTime - lastMedicineCheck >= MEDICINE_CHECK_INTERVAL)
   {
     check_medicine_schedule();
     lastMedicineCheck = currentTime;
   }
 
-  // Small delay to prevent excessive CPU usage
-  delay(10);
+  delay(10); // Small delay to prevent overwhelming the CPU
 }

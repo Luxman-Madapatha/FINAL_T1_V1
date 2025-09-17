@@ -1,3 +1,4 @@
+
 #include "helper_functions.h"
 #include "menu_functions.h"
 
@@ -36,30 +37,31 @@ void handle_buttons()
     }
 }
 
+// Placeholder for a diagnostic test routine
 void test_code(void)
 {
-    // test code
+    // TODO: Implement diagnostic test routine
+    // Planned tests:
+    // - Buzzer functionality
+    // - Display all segments
+    // - Test all button inputs
+    // - Verify sensor communication
 }
-
-// Function to check if it's time for medicine
 
 void print_time_now(void)
 {
     display.clearDisplay();
 
-    // Format time string to fit display (10 chars max for safety)
     char timeStr[11];
     snprintf(timeStr, sizeof(timeStr), "%02d:%02d:%02d", hours, minutes, seconds);
     print_line(String(timeStr) + String(" TZ:") + String(TZ_offset / 3600), 1, 0, 10);
-
-    print_line("ONE", 1, 20, 10);
+    print_line("ALARM_1    ALARM_2", 1, 20, 10);
+    print_line(ALARM_1_OFF ? "-OFF-" : "-ON-", 1, 30, 10);
+    print_line(ALARM_2_OFF ? "-OFF-" : "-ON-", 1, 30, 70);
     print_line("HH MM", 1, 40, 10);
     print_line(String(ALARM_HOURS[0]) + "  " + String(ALARM_MINUTES[0]), 1, 50, 10);
-
-    print_line("TWO", 1, 20, 70);
     print_line("HH MM", 1, 40, 70);
     print_line(String(ALARM_HOURS[1]) + "  " + String(ALARM_MINUTES[1]), 1, 50, 70);
-
     delay(TIME_MID);
 }
 
@@ -125,10 +127,11 @@ void humidity_alarm(void)
     noTone(BUZZER);
 }
 
+// medicine alarm with interruption and snooze
 void medicine_alarm(void)
 {
     display.clearDisplay();
-    print_line("Medicine Time", 2, 0, 0);
+    print_line("Medicine Time!", 1, 0, 0);
 
     CANCEL_PRESSED = false;
     unsigned long alarmStartTime = millis();
@@ -145,6 +148,52 @@ void medicine_alarm(void)
                 CANCEL_PRESSED = true;
                 break;
             }
+
+            if (digitalRead(DOWN) == LOW &&
+                ((hours == ALARM_HOURS[0] && minutes == ALARM_MINUTES[0])))
+            {
+                if (minutes < 55)
+                {
+                    ALARM_MINUTES[0] = minutes + 5;
+                    ALARM_HOURS[0] = hours;
+                }
+                else
+                {
+                    ALARM_MINUTES[0] = (minutes + 5) % 60;
+                    ALARM_HOURS[0] = (hours + 1) % 24;
+                }
+
+                lastButtonCheck = millis();
+                CANCEL_PRESSED = true;
+                display.clearDisplay();
+                print_line("5 MIN SNOOZE", 1, 20, 0);
+                delay(TIME_LOW);
+
+                break;
+            }
+
+            if (digitalRead(DOWN) == LOW &&
+                ((hours == ALARM_HOURS[1] && minutes == ALARM_MINUTES[1])))
+            {
+                if (minutes < 55)
+                {
+                    ALARM_MINUTES[1] = minutes + 5;
+                    ALARM_HOURS[1] = hours;
+                }
+                else
+                {
+                    ALARM_MINUTES[1] = (minutes + 5) % 60;
+                    ALARM_HOURS[1] = (hours + 1) % 24;
+                }
+
+                lastButtonCheck = millis();
+                CANCEL_PRESSED = true;
+                display.clearDisplay();
+                print_line("5 MIN SNOOZE", 1, 20, 0);
+                delay(TIME_LOW);
+                break;
+            }
+
             lastButtonCheck = millis();
         }
 
@@ -176,6 +225,7 @@ void medicine_alarm(void)
 
         if (!CANCEL_PRESSED)
         {
+            print_line("For snooze press DOWN", 1, 40, 0);
             delay(TIME_MID);
         }
     }
@@ -238,7 +288,7 @@ struct SensorCache
 
 static SensorCache sensorCache;
 
-// Improved humidity checker with better logic
+// Humidity checker with error handling
 void humidity_checker(void)
 {
     TempAndHumidity data = sensorCache.getData();
@@ -266,7 +316,7 @@ void humidity_checker(void)
     }
 }
 
-// Improved temperature checker
+// Temperature checker with error handling
 void temperature_checker(void)
 {
     TempAndHumidity data = sensorCache.getData();

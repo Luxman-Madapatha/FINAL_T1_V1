@@ -29,5 +29,5 @@
 // ==== Time Constants (milliseconds) ====
 #define TIME_LOW 200     // Short delay (e.g., debounce or blink)
 #define TIME_MID 500     // Medium delay (e.g., tone duration)
-#define TIME_HIGH 2000   // Long delay (e.g., alert or timeout)
+#define TIME_HIGH 1000   // Long delay (e.g., alert or timeout)
 #define TIME_V_HIGH 3000 // Long delay (e.g., alert or timeout)
