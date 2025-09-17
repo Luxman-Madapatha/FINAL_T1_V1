@@ -15,6 +15,13 @@ void loop()
   update_time();
   print_time_now();
 
+  // Handle CANCEL button press duration check every 2 minutes
+  if (currentTime - lastCancelCheck >= CANCEL_CHECK_INTERVAL)
+  {
+    CANCEL_PRESSED = false;
+    lastCancelCheck = currentTime;
+  }
+
   // Check if 20 seconds have passed for menu
   if (currentTime - lastMenuCheck >= MENU_CHECK_INTERVAL)
   {
@@ -44,7 +51,7 @@ void loop()
     lastSensorCheck = currentTime;
   }
 
-  // Update time from an external source every 5 minutes
+  // Update time from an external source every 2 minutes
   if (currentTime - lastTimeUpdate >= TIME_UPDATE_INTERVAL)
   {
     update_time(); // This might be a network call. Ensure it's non-blocking or handle it in a state machine.

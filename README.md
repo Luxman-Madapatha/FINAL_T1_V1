@@ -2,9 +2,8 @@
 
 # Smart Medibox - EN5006 Programming Assignment 1 💊
 
-
-
 ## 🔗 Useful Links
+
 - [ESP32 pinouts](https://www.upesy.com/blogs/tutorials/esp32-pinout-reference-gpio-pins-ultimate-guide) - ESP32 pinouts
 - [Wokwi Simulator](https://wokwi.com) - Online Arduino simulator
 - [PlatformIO Documentation](https://docs.platformio.org/) - Development platform
@@ -21,6 +20,7 @@ A sophisticated IoT-based smart medicine box designed for medication adherence t
    - Set 2 individual alarms with custom times
    - View active alarms status
    - Delete specific alarms
+   - Snooze option
 
 2. **NTP Time Synchronization**
 
